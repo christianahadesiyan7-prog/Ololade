@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <style>
+    /* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #0e0e0e;
+  color: #f2f2f2;
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Intro Loader Animation */
+.intro-loader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOut 3s ease 2s forwards;
+}
+.intro-text {
+  font-size: 2.5rem;
+  color: #00ffd5;
+  opacity: 0;
+  animation: textIntro 2s ease forwards;
+}
+.intro-text span {
+  color: #fff;
+}
+.intro-loader.hide {
+  display: none;
+}
+
+@keyframes textIntro {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Particle Background (CSS Only) */
+.particles-bg {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background-image: radial-gradient(#00ffd522 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: -1;
+  animation: moveBg 20s linear infinite;
+}
+@keyframes moveBg {
+  from { background-position: 0 0; }
+  to { background-position: 100px 100px; }
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0;
+  width: 90%;
+  margin: auto;
+}
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00ffd5;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+.nav-links a:hover {
+  color: #00ffd5;
+}
+
+/* Hero */
+#hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.hero-content h1 span {
+  color: #00ffd5;
+}
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.reveal-text {
+  opacity: 0;
+  animation: revealUp 1.5s ease-in-out forwards;
+}
+.reveal-btn {
+  opacity: 0;
+  animation: revealUp 2s ease-in-out forwards 0.5s;
+}
+@keyframes revealUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.curve-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 150" xmlns="http://www.w3.org/2000/svg"><path fill="%230e0e0e" fill-opacity="1" d="M0,96L1440,0L1440,320L0,320Z"></path></svg>') no-repeat bottom;
+  background-size: cover;
+}
+
+/* Sections */
+section {
+  padding: 5rem 0;
+}
+#about {
+  background: #1b1b1b;
+}
+#projects {
+  background: #111;
+}
+#contact {
+  background: #1b1b1b;
+}
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #00ffd5;
+  text-align: center;
+}
+
+/* Project Cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+.project-card {
+  background: #222;
+  padding: 2rem;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  border: 1px solid #00ffd550;
+}
+.project-card:hover {
+  transform: translateY(-10px);
+  background: #2a2a2a;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin: auto;
+}
+input, textarea {
+  padding: 1rem;
+  border-radius: 5px;
+  border: none;
+  background: #333;
+  color: #fff;
+}
+input:focus, textarea:focus {
+  border: 1px solid #00ffd5;
+}
+
+/* Buttons */
+.btn {
+  background: #00ffd5;
+  color: #000;
+  padding: 0.8rem 1.5rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #00c9a7;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  background: #0a0a0a;
+  color: #888;
+}
+
+/* Section Dividers */
+.wave-divider, .wave-divider.flipped {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 150" xmlns="http://www.w3.org/2000/svg"><path fill="%230e0e0e" fill-opacity="1" d="M0,96L1440,0L1440,320L0,320Z"></path></svg>') no-repeat center;
+  background-size: cover;
+}
+.wave-divider.flipped {
+  transform: rotate(180deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .nav-links {
+    flex-direction: column;
+    display: none;
+  }
+}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Intro Loader -->
+  <div class="intro-loader">
+    <h1 class="intro-text">Welcome to <span>Ololade Tech</span></h1>
+  </div>
+
+  <!-- Particle Background -->
+  <div class="particles-bg"></div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo">Ololade Tech</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <h1 class="reveal-text">Hi, I'm <span>Ololade Christianah</span></h1>
+      <p class="reveal-text">Creative Web Developer & Designer</p>
+      <a href="#projects" class="btn reveal-btn">View My Work</a>
+    </div>
+    <div class="curve-divider"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I'm a passionate frontend developer who loves crafting visually appealing and highly interactive websites.
+        With a strong eye for design and attention to detail, I bring ideas to life in the browser.
+      </p>
+    </div>
+    <div class="wave-divider"></div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Portfolio Website</h3>
+          <p>A responsive portfolio site built using HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="project-card">
+          <h3>Landing Page</h3>
+          <p>Clean, modern marketing landing page for product showcase.</p>
+        </div>
+        <div class="project-card">
+          <h3>Blog Design</h3>
+          <p>Stylish and minimal blog layout with easy navigation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wave-divider flipped"></div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required/>
+        <input type="email" placeholder="Your Email" required/>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Ololade Tech. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Hide loader after animation
+    window.addEventListener("load", () => {
+      document.querySelector(".intro-loader").classList.add("hide");
+    });
+  </script>
+</body>
+</html>
